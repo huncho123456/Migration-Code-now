@@ -1,0 +1,37 @@
+insert_contact_query = """
+            INSERT INTO contacts (
+                id, tenant_id, user_login_id, phone_number, last_name, first_name, middle_name, 
+                maiden_name, place_of_birth, date_of_birth, town_of_origin, street_number, 
+                nearest_landmark, city, profile_pic_url, secondary_email, created_by_id, 
+                deleted_by_id, restored_by_id, updated_by_id, created_at, updated_at, 
+                contact_type_id, salutation_id, gender_id, marital_status_id, nin, 
+                nationality_continent_id, nationality_country_id, nationality_zone_id, 
+                nationality_state_id, nationality_lga_id, nationality_ward_id, legal_name, 
+                short_name, is_foreign_affiliate, is_registered, registration_number, 
+                registration_date, alternative_phone_number, website, street_name, town_city, 
+                geo_tag, address_continent_id, address_country_id, address_zone_id, 
+                address_state_id, address_lga_id, address_ward_id, deleted_at, contact_group_id, 
+                is_kyc_verified, contact_branch_id
+            ) VALUES (
+                '51d21309-8857-11f0-8396-000c29b33695', %s, %s, %s, %s, %s, %s, 
+                NULL, NULL, %s, NULL, NULL, NULL, %s, NULL, 
+                %s, NULL, NULL, NULL, NULL, 
+                NOW(), NOW(), %s, 
+                NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 
+                '0', '0', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 
+                NULL, NULL, NULL, '0', NULL
+            )
+        """
+
+    contacts_values = (
+            tenant_id,
+            # worspace_id,
+            phone_number,
+            last_name,
+            first_name,
+            middle_name,
+            # DOB,
+            # City,
+            email,
+            "bd0a2e6b-e040-4894-a730-b565004aaaf4"  # contact_type_id
+        )
